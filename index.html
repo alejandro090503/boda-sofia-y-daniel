@@ -883,6 +883,7 @@ img{max-width:100%}
 .hero-names .amp{color:var(--accent)}
 .hero-meta{color:var(--ink-text);text-shadow:none}
 .h-scroll span{color:var(--accent-deep)}
+.h-scroll{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px)}
 .h-scroll-line{background:linear-gradient(to bottom,var(--gold-deep),transparent)}
 #hero .lp-niebla{top:auto;height:46%;z-index:3}
 .lp-glints{z-index:4}
@@ -922,26 +923,23 @@ main.wrap{position:relative}
 .it-dot{transition:background-color .5s ease,box-shadow .5s ease}
 .it-step.is-lit .it-dot{background:#D9B877;box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--gold),0 0 16px 4px rgba(233,207,150,.75)}
 
-/* Shimmer RSVP: borde de oro que gira + brillo que cruza */
-.rv-btn{position:relative;overflow:hidden;isolation:isolate;padding:0;background:#8A6D3B;box-shadow:0 12px 28px rgba(107,83,47,.28)}
-.rv-btn::before{content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;translate:-50% -50%;z-index:-1;
-  background:conic-gradient(from 0deg,#C9A04F,#FFF3D6,#9C7634,#E9CF96,#C9A04F);animation:bbSpin 4s linear infinite}
-@keyframes bbSpin{to{rotate:360deg}}
-#rv-btn-text{display:flex;align-items:center;justify-content:center;margin:2px;min-height:52px;padding:0 18px;border-radius:999px;
-  background:linear-gradient(180deg,#3A332B,#221E1A);color:#F6EFE2;position:relative;overflow:hidden;font-size:17px}
-#rv-btn-text::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,243,214,.35),transparent);animation:sweep 2.8s ease-in-out infinite}
-@keyframes sweep{0%,30%{left:-60%}70%,100%{left:120%}}
-.rv-btn:disabled::before,.rv-btn:disabled #rv-btn-text::after{animation:none}
-.rv-dl.shiny{color:#6B532F;background:linear-gradient(100deg,#6B532F 0,#6B532F 40%,#D9B877 50%,#6B532F 60%,#6B532F 100%) 0 0/250% 100% repeat-x;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shiny 3.6s linear infinite}
-@keyframes shiny{from{background-position:150% 0}to{background-position:-50% 0}}
 .rv-section{position:relative}
-.rv-chispas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
 @media (prefers-reduced-motion:reduce){
-  .respira,.rv-btn::before,#rv-btn-text::after,.rv-dl.shiny,.hilo-head b{animation:none!important}
+  .respira,.hilo-head b{animation:none!important}
   .hilo-head{display:none}
 }
+
+/* polvo de estrellas (21st #29, versión premium de la demo) bajo los nombres */
+.sd-polvo{position:relative;width:min(100vw,480px);height:26px;margin:2px 0 0;pointer-events:none;z-index:3}
+.sd-horizonte{position:absolute;left:50%;top:12px;width:72%;height:1.5px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,#B8955A 22%,#F3DDA8 50%,#B8955A 78%,transparent);box-shadow:0 0 16px 2px rgba(201,168,106,.45)}
+.sd-horizonte::after{content:"";position:absolute;left:35%;right:35%;top:-3px;height:7px;background:radial-gradient(closest-side,#FFF3D6,transparent);filter:blur(3px)}
+.sd-flare{position:absolute;left:50%;top:12px;width:200px;height:200px;margin:-100px 0 0 -100px;background:url(assets/flare.webp) center/contain no-repeat;opacity:.5;animation:sdFl 7s ease-in-out infinite}
+@keyframes sdFl{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.7;transform:scale(1.05)}}
+.sd-dust{position:absolute;left:0;top:13px;width:100%;height:150px;
+  -webkit-mask-image:radial-gradient(62% 90% at 50% 0%,#000 25%,transparent 100%);mask-image:radial-gradient(62% 90% at 50% 0%,#000 25%,transparent 100%)}
+@media (prefers-reduced-motion:reduce){.sd-flare{animation:none}}
 
   </style>
 </head>
@@ -1011,6 +1009,7 @@ main.wrap{position:relative}
   <div class="hero-cnt" id="hCnt">
     <p class="hero-eyebrow">Nuestra boda</p>
     <div class="lp-glints"><h1 class="hero-names"><span>Sofía</span><span class="amp">&amp;</span><span>Daniel</span></h1></div>
+    <div class="sd-polvo" aria-hidden="true"><i class="sd-flare"></i><i class="sd-horizonte"></i><canvas class="sd-dust"></canvas></div>
     <p class="hero-meta">13 · Marzo · 2027<!-- PENDIENTE: ciudad --></p>
   </div>
   <div class="h-scroll" id="hScroll"><div class="h-scroll-line"></div><span>Desliza</span></div>
@@ -1316,7 +1315,7 @@ main.wrap{position:relative}
     <span class="rv-pases-num" id="rv-pases-num">1</span>
   </div>
 
-  <p class="rv-dl shiny">Fecha límite para confirmar: por confirmar</p><!-- PENDIENTE: fecha límite RSVP (actualizar DEADLINE en el JS) -->
+  <p class="rv-dl">Fecha límite para confirmar: por confirmar</p><!-- PENDIENTE: fecha límite RSVP (actualizar DEADLINE en el JS) -->
 
   <!-- BANDEJA (se colapsa al confirmar) -->
   <div class="rv-bandeja" id="rv-bandeja">
@@ -2226,29 +2225,22 @@ function initRSVP2() {
 
   /* ── confeti en la paleta de la boda ── */
   function confetti() {
-    if (RM) return;
-    var cv = document.createElement('canvas'); cv.className = 'rv-chispas'; cv.setAttribute('aria-hidden', 'true');
-    section.appendChild(cv);
-    var g = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), P = [];
-    var r = cv.getBoundingClientRect(), W = r.width, H = r.height;
-    cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var src = btn.offsetParent ? btn : (document.getElementById('rv-gracias').querySelector('.rv-gracias-icon') || section), b = src.getBoundingClientRect(), cx = b.left - r.left + b.width / 2, cy = b.top - r.top + b.height / 2;
-    var cols = ['#F3E2B8', '#C9A04F', '#FFF8E6', '#A27B36'];
-    for (var i = 0; i < 80; i++) {
-      var a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 5;
-      P.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, l: 1, s: 4 + Math.random() * 6, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[i % 4], st: i % 3 === 0 });
+    if (RM || !document.body.animate) return;
+    var cols = ['#B8955A', '#E6D3A8', '#FFF8E6', '#8A6D3B', '#F3E6CC'];
+    var H = window.innerHeight;
+    for (var i = 0; i < 70; i++) {
+      var c = document.createElement('i');
+      c.className = 'rv-confetti';
+      c.setAttribute('aria-hidden', 'true');
+      c.style.left = (Math.random() * 100) + 'vw';
+      c.style.background = cols[i % cols.length];
+      document.body.appendChild(c);
+      var a = c.animate([
+        { transform: 'translate3d(0,0,0) rotate(0deg)', opacity: 1 },
+        { transform: 'translate3d(' + (Math.random() * 120 - 60) + 'px,' + (H + 40) + 'px,0) rotate(' + (Math.random() * 720) + 'deg)', opacity: 0.85 }
+      ], { duration: 2200 + Math.random() * 1600, delay: Math.random() * 400, easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'backwards' });
+      a.onfinish = (function (el) { return function () { el.remove(); }; })(c);
     }
-    (function step() {
-      g.clearRect(0, 0, W, H);
-      P = P.filter(function (p) {
-        p.vy += .06; p.x += p.vx; p.y += p.vy; p.l -= .011; if (p.l <= 0) return false;
-        g.globalAlpha = p.l; g.fillStyle = p.c; g.save(); g.translate(p.x, p.y); g.rotate(p.a += p.va);
-        if (p.st) { g.beginPath(); var q = p.s * .8; g.moveTo(0, -q); g.lineTo(q * .28, 0); g.lineTo(0, q); g.lineTo(-q * .28, 0); g.closePath(); g.fill(); }
-        else g.fillRect(-p.s / 2, -p.s / 5, p.s, p.s / 2.5);
-        g.restore(); return true;
-      });
-      if (P.length) requestAnimationFrame(step); else cv.remove();
-    })();
   }
 
   /* ── cierre por fecha límite ── */
@@ -2424,6 +2416,21 @@ function initRSVP2() {
   addEventListener('load',rehacer);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rehacer);
   rehacer();
+})();
+</script>
+
+<script>
+/* polvo de estrellas dorado bajo los nombres (solo anima en pantalla) */
+(function(){var cv=document.querySelector('.sd-dust');if(!cv)return;var g=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W,H,P=[],on=false,
+  reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+    P=[];var n=Math.round(W*H/240);for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.pow(Math.random(),1.6)*H,r:Math.random()*1.1+.25,ph:Math.random()*6.3,sp:.5+Math.random()*2.4,vx:(Math.random()-.5)*.08,vy:-(.02+Math.random()*.07),c:Math.random()<.35?'#A9824F':(Math.random()<.5?'#C9A86A':'#E2C58C')})}
+  function f(t){if(!on)return;g.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.y<-2){p.y=H;p.x=Math.random()*W}}
+      var a=.5+.5*Math.sin(t/1000*p.sp+p.ph);a=a*a;g.globalAlpha=a;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,6.3);g.fill();
+      if(p.r>1.05&&a>.75){g.globalAlpha=(a-.75)*2.4;g.fillRect(p.x-3.2,p.y-.25,6.4,.5);g.fillRect(p.x-.25,p.y-3.2,.5,6.4)}}
+    requestAnimationFrame(f)}
+  size();addEventListener('resize',size);
+  new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!on){on=true;if(!W)size();requestAnimationFrame(f)}else if(!v)on=false}).observe(cv);
 })();
 </script>
 
