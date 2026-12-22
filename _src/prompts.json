@@ -1,0 +1,42 @@
+[
+ {
+  "archivo": "assets/parroquia.webp",
+  "tipo": "imagen",
+  "formato": "900x560 horizontal",
+  "transparente": false,
+  "referencias": [
+   "Foto de la fachada de la Parroquia de Nuestra Señora de las Victorias, Zapopan (Google Maps: https://maps.app.goo.gl/r8kcCuiPFz4bxT3UA)"
+  ],
+  "prompt": "Convierte la fachada de la parroquia de la foto adjunta en una lámina en relieve. Técnica: relieve ciego (blind emboss) sobre papel de algodón marfil #FBF8F3, tono sobre tono, sin tinta ni color; el dibujo se forma solo con volumen de papel prensado, luz rasante suave desde arriba a la izquierda, sombras cálidas muy finas y textura de papel visible, como papelería de boda de lujo hecha en troquel. Respeta la arquitectura real de la foto: silueta, torre o campanario, puerta y ventanas, vista de frente y centrada, completa, ocupando el 60 % del ancho. A los lados y abajo, rosas y ramas en el mismo relieve que enmarcan sin tapar el edificio; el cielo es papel liso. Formato horizontal 900x560. Sin texto, sin letras, sin personas, sin marcos, sin color, sin marcas de agua."
+ },
+ {
+  "archivo": "assets/salon.webp",
+  "tipo": "imagen",
+  "formato": "900x560 horizontal",
+  "transparente": false,
+  "referencias": [
+   "Foto de Amarantha Eventos (Google Maps: https://maps.app.goo.gl/AzJeUTNDGjwaLe7Q7)"
+  ],
+  "prompt": "Convierte el salón de eventos de la foto adjunta en una lámina en relieve. Técnica: relieve ciego (blind emboss) sobre papel de algodón marfil #FBF8F3, tono sobre tono, sin tinta ni color; el dibujo se forma solo con volumen de papel prensado, luz rasante suave desde arriba a la izquierda, sombras cálidas muy finas y textura de papel visible, como papelería de boda de lujo hecha en troquel. Respeta la arquitectura real de la foto: fachada o jardín, techos, arcos y árboles principales, vista de frente y centrada, completa, ocupando el 65 % del ancho. A los lados y abajo, rosas y ramas en el mismo relieve que enmarcan sin tapar el lugar; el cielo es papel liso. Formato horizontal 900x560. Sin texto, sin letras, sin personas, sin marcos, sin color, sin marcas de agua."
+ },
+ {
+  "archivo": "fondos/portada.webp",
+  "tipo": "imagen",
+  "formato": "1080x1920 vertical",
+  "transparente": false,
+  "referencias": [
+   "sobre.jpg de esta invitación (para igualar las rosas)"
+  ],
+  "prompt": "Hoja vertical de papelería de boda vista de frente, plana, con rosas de jardín, botones y ramas con hojas en relieve. Técnica: relieve ciego (blind emboss) sobre papel de algodón marfil #FBF8F3, tono sobre tono, sin tinta ni color; el dibujo se forma solo con volumen de papel prensado, luz rasante suave desde arriba a la izquierda, sombras cálidas muy finas y textura de papel visible, como papelería de boda de lujo hecha en troquel. Las rosas del mismo estilo que el sobre de la imagen adjunta, grandes y generosas, nacen de las cuatro esquinas y bajan por los costados; el centro (60 % del ancho y del alto) queda completamente liso y despejado. Las orillas superior e inferior llegan hasta el borde de la hoja. Formato vertical 1080x1920. Sin zapatos, sin mariposas, sin sellos. Sin texto, sin letras, sin personas, sin marcos, sin color, sin marcas de agua."
+ },
+ {
+  "archivo": "portada.mp4",
+  "tipo": "video",
+  "formato": "1080x1920 vertical, 8 s, en bucle, sin audio",
+  "transparente": false,
+  "referencias": [
+   "fondos/portada.webp (la imagen anterior ya generada)"
+  ],
+  "prompt": "Anima esta hoja de papel marfil con rosas en relieve. Cámara totalmente fija, de frente, sin zoom. Una luz cálida y suave recorre muy lentamente el relieve de izquierda a derecha, como sol de tarde que entra por una ventana, y las sombras de los pétalos y las hojas se alargan y se acortan con naturalidad. El papel y las flores no se mueven ni cambian de forma, no aparece ningún objeto nuevo y el centro permanece liso. El último cuadro es igual al primero para que se repita en bucle. 8 segundos, vertical 9:16, sin texto, sin personas, sin audio."
+ }
+]
